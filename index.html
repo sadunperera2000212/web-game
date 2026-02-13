@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Click The Box Game</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #222;
+            color: white;
+        }
+
+        #gameArea {
+            width: 600px;
+            height: 400px;
+            background: #444;
+            margin: 20px auto;
+            position: relative;
+            border: 3px solid white;
+        }
+
+        .box {
+            width: 50px;
+            height: 50px;
+            background: red;
+            position: absolute;
+            cursor: pointer;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎯 Click The Box</h1>
+<h2>Score: <span id="score">0</span></h2>
+<h2>Time: <span id="time">30</span></h2>
+
+<button onclick="startGame()">Start Game</button>
+
+<div id="gameArea"></div>
+
+<script>
+    let score = 0;
+    let timeLeft = 30;
+    let gameInterval;
+    let timerInterval;
+
+    function startGame() {
+        score = 0;
+        timeLeft = 30;
+        document.getElementById("score").innerText = score;
+        document.getElementById("time").innerText = timeLeft;
+        document.getElementById("gameArea").innerHTML = "";
+
+        gameInterval = setInterval(createBox, 800);
+        timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function createBox() {
+        let gameArea = document.getElementById("gameArea");
+
+        let box = document.createElement("div");
+        box.classList.add("box");
+
+        let x = Math.random() * 550;
+        let y = Math.random() * 350;
+
+        box.style.left = x + "px";
+        box.style.top = y + "px";
+
+        box.onclick = function() {
+            score++;
+            document.getElementById("score").innerText = score;
+            gameArea.removeChild(box);
+        };
+
+        gameArea.appendChild(box);
+
+        setTimeout(() => {
+            if (gameArea.contains(box)) {
+                gameArea.removeChild(box);
+            }
+        }, 700);
+    }
+
+    function updateTimer() {
+        timeLeft--;
+        document.getElementById("time").innerText = timeLeft;
+
+        if (timeLeft <= 0) {
+            clearInterval(gameInterval);
+            clearInterval(timerInterval);
+            alert("Game Over! Your Score: " + score);
+        }
+    }
+</script>
+
+</body>
+</html>
